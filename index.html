@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palette - Master Your Craft</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated paint drips background */
+        .bg-paint {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .paint-drip {
+            position: absolute;
+            width: 3px;
+            background: linear-gradient(180deg, #FFD700, transparent);
+            animation: drip 8s ease-in infinite;
+            opacity: 0.3;
+        }
+
+        .paint-drip:nth-child(1) { left: 10%; animation-delay: 0s; height: 100px; }
+        .paint-drip:nth-child(2) { left: 25%; animation-delay: 2s; height: 150px; }
+        .paint-drip:nth-child(3) { left: 45%; animation-delay: 4s; height: 80px; }
+        .paint-drip:nth-child(4) { left: 65%; animation-delay: 1s; height: 120px; }
+        .paint-drip:nth-child(5) { left: 85%; animation-delay: 3s; height: 90px; }
+
+        @keyframes drip {
+            0% {
+                top: -100px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: paintSplash 3s ease-in-out infinite;
+        }
+
+        @keyframes paintSplash {
+            0%, 100% { 
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+            }
+            50% { 
+                filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.8));
+            }
+        }
+
+        nav ul {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #FFD700;
+        }
+
+        .cta-btn {
+            background: #FFD700;
+            color: #000;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #FFA500;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 8rem 5% 6rem;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: brushStroke 1.5s ease-out;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: #FFD700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight::before {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: -10px;
+            right: -10px;
+            height: 20px;
+            background: rgba(255, 215, 0, 0.2);
+            transform: skewY(-2deg);
+            z-index: -1;
+            animation: underline 1s ease-out 0.5s both;
+        }
+
+        @keyframes brushStroke {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+                filter: blur(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes underline {
+            from {
+                transform: scaleX(0) skewY(-2deg);
+            }
+            to {
+                transform: scaleX(1) skewY(-2deg);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        .primary-btn {
+            background: #FFD700;
+            color: #000;
+            padding: 1.2rem 3rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .primary-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: #FFA500;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+            z-index: -1;
+        }
+
+        .primary-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .primary-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: #fff;
+            padding: 1.2rem 3rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            border: 2px solid #fff;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .secondary-btn:hover {
+            background: #fff;
+            color: #000;
+            border-color: #FFD700;
+        }
+
+        /* Floating paint supplies */
+        .paint-supplies {
+            position: absolute;
+            animation: float 5s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        .paint-supplies:nth-child(1) {
+            top: 20%;
+            left: 5%;
+            font-size: 4rem;
+            animation-delay: 0s;
+        }
+
+        .paint-supplies:nth-child(2) {
+            top: 60%;
+            right: 8%;
+            font-size: 3.5rem;
+            animation-delay: 1.5s;
+        }
+
+        .paint-supplies:nth-child(3) {
+            top: 40%;
+            right: 15%;
+            font-size: 3rem;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 215, 0, 0.03) 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #FFD700;
+            margin-bottom: 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #FFD700;
+            background: rgba(255, 215, 0, 0.05);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+
+        .feature-card p {
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            animation: fadeIn 1s ease-out both;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.2s; }
+        .stat-item:nth-child(2) { animation-delay: 0.4s; }
+        .stat-item:nth-child(3) { animation-delay: 0.6s; }
+        .stat-item:nth-child(4) { animation-delay: 0.8s; }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 8rem 5%;
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            position: relative;
+        }
+
+        .cta-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            color: #ccc;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .paint-supplies {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-paint">
+        <div class="paint-drip"></div>
+        <div class="paint-drip"></div>
+        <div class="paint-drip"></div>
+        <div class="paint-drip"></div>
+        <div class="paint-drip"></div>
+    </div>
+
+    <nav>
+        <div class="logo">🎨 Palette</div>
+        <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#" class="cta-btn">Join Now</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="paint-supplies">🖌️</div>
+        <div class="paint-supplies">🎨</div>
+        <div class="paint-supplies">✏️</div>
+        
+        <h1>Learn <span class="highlight">Traditional Painting</span><br>From Masters</h1>
+        <p class="subtitle">Master oil, watercolor, acrylic & more with expert-led courses and live workshops</p>
+        
+        <div class="hero-buttons">
+            <a href="#" class="primary-btn">Start Learning Today</a>
+            <a href="#" class="secondary-btn">Browse Courses</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">15K+</div>
+                <div class="stat-label">Active Artists</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Expert Courses</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Artworks Created</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Satisfaction Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2 class="section-title">Everything You Need to Master Painting</h2>
+        <p class="section-subtitle">From beginner brushstrokes to professional techniques</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🖌️</div>
+                <h3>Expert-Led Courses</h3>
+                <p>Learn from professional artists with decades of experience in oil painting, watercolor, acrylics, and mixed media techniques.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Material Guidance</h3>
+                <p>Complete guides on choosing brushes, paints, canvases, and tools. Know exactly what to buy for each technique and skill level.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📹</div>
+                <h3>HD Video Lessons</h3>
+                <p>Watch every brushstroke in crystal-clear quality. Pause, rewind, and follow along at your own pace with detailed demonstrations.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Live Workshops</h3>
+                <p>Join weekly live sessions where you can paint alongside instructors and get real-time feedback on your technique and composition.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Project Critiques</h3>
+                <p>Submit your paintings for professional review. Get constructive feedback to improve your color theory, composition, and technique.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🌟</div>
+                <h3>Artist Community</h3>
+                <p>Connect with fellow painters worldwide. Share your work, get inspired, participate in challenges, and grow together.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Ready to Pick Up Your Brush?</h2>
+        <p>Join thousands of artists mastering traditional painting techniques</p>
+        <a href="#" class="primary-btn">Start Your 7-Day Free Trial</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Palette. All rights reserved. | Empowering artists to create with confidence.</p>
+    </footer>
+</body>
+</html>
